@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Funplay | Plataforma de TV Streaming</title>
+    <style>
+        /* Reset de Estilos Básicos */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #0b0c10;
+            color: #f5f5f5;
+            line-height: 1.6;
+        }
+
+        /* Cabeçalho */
+        header {
+            background-color: rgba(11, 12, 16, 0.95);
+            padding: 20px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 2px solid #1f2833;
+        }
+
+        .logo {
+            font-size: 28px;
+            font-weight: bold;
+            color: #45f3ff;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .logo span {
+            color: #fff;
+        }
+
+        /* Banner Principal (Hero Section) */
+        .hero {
+            background: linear-gradient(rgba(11, 12, 16, 0.85), #0b0c10), url('https://images.unsplash.com/photo-1574375927938-d5a98e8ffe85?q=80&w=1469&auto=format&fit=crop') no-repeat center center/cover;
+            height: 75vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 0 20px;
+            margin-top: 60px;
+        }
+
+        .hero h1 {
+            font-size: 44px;
+            margin-bottom: 20px;
+            font-weight: 800;
+            color: #ffffff;
+        }
+
+        .hero h1 span {
+            color: #45f3ff;
+        }
+
+        .hero p {
+            font-size: 19px;
+            margin-bottom: 35px;
+            color: #c5c6c7;
+            max-width: 650px;
+        }
+
+        .btn-cta {
+            background-color: #008cff;
+            color: white;
+            padding: 14px 35px;
+            border: none;
+            border-radius: 30px;
+            font-size: 17px;
+            font-weight: bold;
+            cursor: pointer;
+            text-decoration: none;
+            transition: background 0.3s, transform 0.2s;
+            box-shadow: 0 4px 15px rgba(0, 140, 255, 0.4);
+        }
+
+        .btn-cta:hover {
+            background-color: #45f3ff;
+            color: #0b0c10;
+            transform: scale(1.05);
+        }
+
+        /* Seção de Planos */
+        .planos-container {
+            padding: 80px 5%;
+            text-align: center;
+        }
+
+        .planos-container h2 {
+            font-size: 36px;
+            margin-bottom: 10px;
+            color: #fff;
+        }
+
+        .planos-container h2 span {
+            color: #45f3ff;
+        }
+
+        .planos-container p.subtitle {
+            color: #a4b3c6;
+            margin-bottom: 50px;
+        }
+
+        .grid-planos {
+            display: flex;
+            justify-content: center;
+            gap: 35px;
+            flex-wrap: wrap;
+        }
+
+        .card-plano {
+            background-color: #1f2833;
+            border: 2px solid #2c3540;
+            border-radius: 16px;
+            padding: 40px 30px;
+            width: 330px;
+            transition: transform 0.3s, border-color 0.3s;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+        }
+
+        .card-plano:hover {
+            transform: translateY(-10px);
+            border-color: #45f3ff;
+        }
+
+        .card-plano.destaque {
+            border-color: #008cff;
+            position: relative;
+        }
+
+        .tag-destaque {
+            position: absolute;
+            top: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: linear-gradient(135deg, #008cff, #45f3ff);
+            color: white;
+            padding: 6px 20px;
+            font-size: 12px;
+            font-weight: bold;
+            border-radius: 20px;
+            text-transform: uppercase;
+            box-shadow: 0 4px 10px rgba(0, 140, 255, 0.4);
+        }
+
+        .card-plano h3 {
+            font-size: 24px;
+            margin-bottom: 15px;
+            color: #fff;
+        }
+
+        .preco {
+            font-size: 38px;
+            font-weight: bold;
+            margin-bottom: 25px;
+            color: #45f3ff;
+        }
+
+        .preco span {
+            font-size: 16px;
+            color: #a4b3c6;
+        }
+
+        .beneficios {
+            list-style: none;
+            text-align: left;
+            margin-bottom: 35px;
+        }
+
+        .beneficios li {
+            margin-bottom: 12px;
+            color: #c5c6c7;
+            display: flex;
+            align-items: center;
+            font-size: 15px;
+        }
+
+        .beneficios li::before {
+            content: "✓";
+            color: #45f3ff;
+            font-weight: bold;
+            margin-right: 10px;
+        }
+
+        .btn-pix {
+            background-color: #00bfa5;
+            color: white;
+            padding: 14px 25px;
+            border: none;
+            border-radius: 25px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            transition: background 0.3s, transform 0.2s;
+            width: 100%;
+        }
+
+        .btn-pix:hover {
+            background-color: #009688;
+            transform: scale(1.02);
+        }
+
+        /* Estrutura da Janela Modal (Janela do QR Code) */
+        .modal {
+            display: none; 
+            position: fixed; 
+            z-index: 2000; 
+            left: 0;
+            top: 0;
+            width: 100%; 
+            height: 100%; 
+            background-color: rgba(11, 12, 16, 0.9); 
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-content {
+            background-color: #1f2833;
+            padding: 30px;
+            border-radius: 16px;
+            width: 90%;
+            max-width: 400px;
+            text-align: center;
+            position: relative;
+            border: 2px solid #45f3ff;
+            box-shadow: 0 4px 30px rgba(69, 243, 255, 0.2);
+            animation: fadeIn 0.3s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: scale(0.9); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        .close-modal {
+            position: absolute;
+            top: 15px;
+            right: 20px;
+            font-size: 28px;
+            color: #c5c6c7;
+            cursor: pointer;
+            transition: color 0.2s;
+        }
+
+        .close-modal:hover {
+            color: #ff3366;
+        }
+
+        .modal h3 {
+            margin-bottom: 10px;
+            color: #fff;
+        }
+
+        .modal p {
+            font-size: 14px;
+            color: #a4b3c6;
+            margin-bottom: 20px;
+        }
+
+        /* Container do QR Code */
+        .qr-container {
+            background-color: white;
+            padding: 15px;
+            border-radius: 12px;
+            margin: 0 auto 20px auto;
+            width: 230px;
+            height: 230px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .qr-container img {
+            width: 100%;
+            height: 100%;
+        }
+
+        .btn-copy {
+            background-color: #008cff;
+            color: white;
+            padding: 12px 20px;
+            border: none;
+            border-radius: 8px;
+            font-weight: bold;
+            cursor: pointer;
+            width: 100%;
+            transition: background 0.2s;
+            margin-bottom: 10px;
+        }
+
+        .btn-copy:hover {
+            background-color: #45f3ff;
+            color: #0b0c10;
+        }
+
+        /* Botão Flutuante do WhatsApp */
+        .whatsapp-float {
+            position: fixed;
+            width: 60px;
+            height: 60px;
+            bottom: 30px;
+            right: 30px;
+            background-color: #25d366;
+            color: #FFF;
+            border-radius: 50%;
+            text-align: center;
+            font-size: 30px;
+            box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.3);
+            z-index: 1500;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            transition: transform 0.3s, background-color 0.3s;
+        }
+
+        .whatsapp-float:hover {
+            transform: scale(1.1);
+            background-color: #128c7e;
+        }
+
+        .whatsapp-float svg {
+            fill: white;
+            width: 32px;
+            height: 32px;
+        }
+
+        /* Rodapé */
+        footer {
+            background-color: #0b0c10;
+            padding: 40px 20px;
+            text-align: center;
+            color: #666;
+            font-size: 14px;
+            border-top: 1px solid #1f2833;
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 32px; }
+            .hero p { font-size: 16px; }
+            .grid-planos { flex-direction: column; align-items: center; }
+            .whatsapp-float { width: 50px; height: 50px; bottom: 20px; right: 20px; }
+            .whatsapp-float svg { width: 26px; height: 26px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Botão Flutuante do WhatsApp -->
+    <a href="https://wa.me/5583991713023?text=Ol%C3%A1%2C%20realizei%20o%20pagamento%20e%20gostaria%20de%20ativar%20meu%20acesso%20na%20Funplay%21" class="whatsapp-float" target="_blank" title="Falar no WhatsApp">
+        <svg viewBox="0 0 24 24">
+            <path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946C.06 5.348 5.397.01 12.008.01c3.202.001 6.212 1.246 8.477 3.513 2.266 2.268 3.507 5.28 3.505 8.484-.004 6.657-5.34 11.997-11.953 11.997-2.005-.001-3.973-.502-5.713-1.455L0 24zm6.59-4.846c1.66.986 3.292 1.48 4.967 1.481 5.423 0 9.834-4.332 9.836-9.653.001-2.578-1.002-5.001-2.825-6.822C16.8 2.338 14.393 1.336 11.83 1.336 6.406 1.336 1.997 5.67 1.994 10.993c-.001 1.745.485 3.447 1.408 4.918l-.999 3.648 3.754-.975zm13.111-4.833c-.244-.122-1.45-.714-1.674-.795-.225-.082-.389-.122-.551.122-.164.244-.633.795-.776.958-.143.163-.286.183-.531.061-.244-.122-1.03-.38-1.961-1.208-.724-.645-1.213-1.442-1.355-1.687-.143-.244-.015-.376.107-.497.111-.11.244-.286.368-.428.122-.143.163-.245.244-.408.082-.163.041-.306-.02-.428-.061-.122-.551-1.327-.755-1.816-.199-.48-.401-.414-.551-.422-.143-.008-.306-.008-.469-.008-.163 0-.428.061-.653.306-.224.244-.857.837-.857 2.041 0 1.204.878 2.367.999 2.531.122.163 1.729 2.639 4.189 3.697.585.252 1.042.403 1.399.516.587.186 1.12.16 1.542.097.47-.071 1.45-.592 1.653-1.163.204-.571.204-1.061.143-1.163-.061-.101-.225-.163-.469-.286z"/>
+        </svg>
+    </a>
+
+    <!-- Cabeçalho -->
+    <header>
+        <div class="logo">Fun<span>play</span></div>
+    </header>
+
+    <!-- Banner Principal -->
+    <section class="hero">
+        <h1>Sua TV sem Limites com a <span>Funplay</span></h1>
+        <p>Filmes, séries, esportes e canais ao vivo com a maior estabilidade do mercado. Escolha seu plano e assista imediatamente.</p>
+        <a href="#planos" class="btn-cta">Ver Planos Disponíveis</a>
+    </section>
+
+    <!-- Seção de Planos -->
+    <section class="planos-container" id="planos">
+        <h2>Escolha o seu <span>Plano</span></h2>
+        <p class="subtitle">Ativação super rápida logo após o pagamento.</p>
+
+        <div class="grid-planos">
+            
+            <!-- Plano 1 TV -->
+            <div class="card-plano">
+                <div>
+                    <h3>Plano Individual</h3>
+                    <div class="preco">R$ 24,99<span>/mês</span></div>
+                    <ul class="beneficios">
+                        <li>Acesso para 1 TV ou Dispositivo</li>
+                        <li>Canais em Full HD / Ultra HD</li>
+                        <li>Grade completa de Canais e Filmes</li>
+                        <li>Servidor de alta estabilidade</li>
+                        <li>Suporte humanizado</li>
+                    </ul>
+                </div>
+                <button class="btn-pix" onclick="abrirPix('Plano Individual', '24,99', '00020126650014BR.GOV.BCB.PIX0114+55839917130230225Plano individual FunPlay 520400005303986540524.995802BR5924SANIEL DE OLIVEIRA SILVA6014CAMPINA GRANDE62070503***63048E92')">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12 2L2 12l10 10 10-10L12 2z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+                    Pagar com PIX
+                </button>
+            </div>
+
+            <!-- Plano 2 TVs -->
+            <div class="card-plano destaque">
+                <div class="tag-destaque">Mais Vantajoso</div>
+                <div>
+                    <h3>Plano Familiar</h3>
+                    <div class="preco">R$ 29,99<span>/mês</span></div>
+                    <ul class="beneficios">
+                        <li>Acesso para 2 TVs Simultâneas</li>
+                        <li>Canais em Full HD / Ultra HD / 4K</li>
+                        <li>Grade completa de Canais e Filmes</li>
+                        <li>Servidor de alta estabilidade</li>
+                        <li>Suporte Prioritário</li>
+                    </ul>
+                </div>
+                <button class="btn-pix" onclick="abrirPix('Plano Familiar', '29,99', '00020126630014BR.GOV.BCB.PIX0114+55839917130230223Plano Familiar FunPlay 520400005303986540529.995802BR5924SANIEL DE OLIVEIRA SILVA6014CAMPINA GRANDE62070503***63047CDA')">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12 2L2 12l10 10 10-10L12 2z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+                    Pagar com PIX
+                </button>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Janela Modal Dinâmica do PIX -->
+    <div id="pixModal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal" onclick="fecharPix()">&times;</span>
+            <h3 id="modalTitulo">Plano Selecionado</h3>
+            <p>Valor: <strong>R$ <span id="modalValor">0,00</span></strong></p>
+            
+            <div class="qr-container">
+                <img id="modalQR" src="" alt="Carregando QR Code...">
+            </div>
+            
+            <p style="font-size: 12px; margin-top: -10px; margin-bottom: 15px;">Escaneie o QR Code acima com o app do seu banco ou utilize o copia e cola abaixo.</p>
+            
+            <button id="btnCopiar" class="btn-copy" onclick="copiarChave()">Copiar Código Copia e Cola</button>
+            
+            <a href="https://wa.me/5583991713023?text=Enviei%20o%20Pix%20e%20gostaria%20de%20receber%20meus%20dados%20de%20acesso%21" target="_blank" style="display: block; background-color: #25d366; color: white; padding: 12px; border-radius: 8px; text-decoration: none; font-weight: bold; font-size: 14px;">
+                Já paguei, liberar canais no WhatsApp
+            </a>
+        </div>
+    </div>
+
+    <!-- Rodapé -->
+    <footer>
+        <p>&copy; 2026 Funplay Streaming. Todos os direitos reservados.</p>
+    </footer>
+
+    <!-- Script de Geração de QR Code e Copia/Cola -->
+    <script>
+        var codigoPixAtual = "";
+
+        function abrirPix(nomePlano, valor, codigoPix) {
+            codigoPixAtual = codigoPix;
+            
+            document.getElementById('modalTitulo').innerText = nomePlano;
+            document.getElementById('modalValor').innerText = valor;
+            
+            var urlQRServer = "https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=" + encodeURIComponent(codigoPix);
+            document.getElementById('modalQR').src = urlQRServer;
+            
+            document.getElementById('btnCopiar').innerText = "Copiar Código Copia e Cola";
+            document.getElementById('btnCopiar').style.backgroundColor = "#008cff";
+
+            document.getElementById('pixModal').style.display = "flex";
+        }
+
+        function fecharPix() {
+            document.getElementById('pixModal').style.display = "none";
+        }
+
+        function copiarChave() {
+            var tempInput = document.createElement("textarea");
+            tempInput.value = codigoPixAtual;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            document.execCommand("copy");
+            document.body.removeChild(tempInput);
+
+            var btn = document.getElementById('btnCopiar');
+            btn.innerText = "✓ Código Copiado!";
+            btn.style.backgroundColor = "#00bfa5";
+        }
+
+        window.onclick = function(event) {
+            var modal = document.getElementById('pixModal');
+            if (event.target == modal) {
+                modal.style.display = "none";
+            }
+        }
+    </script>
+
+</body>
+</html>
